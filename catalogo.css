@@ -1,0 +1,54 @@
+/* --- Estilos Globales --- */
+body { background-color: #1a1a1a !important; color: white !important; }
+
+/* --- Barra de Búsqueda --- */
+.input-group-text { background-color: #222 !important; border: 1px solid #444 !important; color: #fff !important; }
+#busqueda { 
+    background-color: #222 !important; 
+    border: 1px solid #444 !important; 
+    color: white !important; 
+}
+
+/* --- Tarjetas de Producto --- */
+.product-card {
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column; 
+    height: 100%; 
+    transition: 0.3s;
+}
+
+.product-card:hover { border-color: #ff8500; }
+
+/* Imagen fija para evitar saltos de altura */
+.product-card img {
+    height: 160px;
+    object-fit: contain;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Título */
+.product-card h3 { font-size: 1.1rem; margin-bottom: auto; }
+
+/* Alineación inferior (lo que empuja el precio/botón al fondo) */
+.mt-auto { margin-top: auto; }
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* Botón Comprar */
+.btn-warning {
+    background-color: #ff8500 !important;
+    border: none !important;
+    color: black !important;
+    font-weight: bold;
+    padding: 5px 15px;
+}
