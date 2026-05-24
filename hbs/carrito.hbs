@@ -1,0 +1,73 @@
+{{#block "styles"}}
+    <link rel="stylesheet" href="css/carrito.css">
+{{/block}}
+
+<div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+        <a href="/">Inicio</a> / <span>Carrito</span>
+    </div>
+</div>
+
+<div class="carrito-page">
+    <div class="carrito-container">
+        <main class="carrito-main">
+            <h1 class="carrito-title">Carrito</h1>
+            <div class="carrito-header-row"><span>Precio</span></div>
+            <div class="carrito-items" id="carritoItems">
+                {{#each items}}
+                <div class="carrito-item" data-id="{{this.id}}" data-precio="{{this.precio}}">
+                    <div class="item-img-wrap">
+                        <img src="{{this.imagen}}" alt="{{this.nombre}}">
+                    </div>
+                    <div class="item-details">
+                        <a href="/producto/{{this.id}}" class="item-name">{{this.nombre}}</a>
+                        {{#if this.stock}}<p class="item-stock">Solo queda(n) {{this.stock}} en stock.</p>{{/if}}
+                        {{#if this.variante}}<p class="item-variante"><strong>Variante:</strong> {{this.variante}}</p>{{/if}}
+                        <div class="item-actions">
+                            <div class="qty-control">
+                                <button class="qty-btn qty-minus" data-id="{{this.id}}">−</button>
+                                <span class="qty-value" id="qty-{{this.id}}">{{this.cantidad}}</span>
+                                <button class="qty-btn qty-plus" data-id="{{this.id}}">+</button>
+                            </div>
+                            <span class="item-sep">|</span>
+                            <button class="item-link btn-eliminar" data-id="{{this.id}}">Eliminar</button>
+                            <span class="item-sep">|</span>
+                            <button class="item-link btn-guardar" data-id="{{this.id}}">Guardar para más tarde</button>
+                        </div>
+                    </div>
+                    <div class="item-price">${{this.precio}}</div>
+                </div>
+                {{else}}
+                <div class="carrito-vacio" id="carritoVacio" style="display:none">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <p>Tu carrito está vacío.</p>
+                    <a href="/catalogo" class="btn-seguir">Ver productos</a>
+                </div>
+                {{/each}}
+            </div>
+            <div class="carrito-subtotal-bottom">
+                Subtotal (<span id="totalItemsBottom">0</span> producto(s)):
+                <strong id="subtotalBottom">$0</strong>
+            </div>
+        </main>
+
+        <aside class="carrito-aside">
+            <div class="resumen-box">
+                <p class="resumen-subtotal-label">Subtotal (<span id="totalItemsAside">0</span> producto(s)):</p>
+                <p class="resumen-subtotal-valor" id="subtotalAside">$0</p>
+                <label class="regalo-check">
+                    <input type="checkbox" id="esRegalo"> Este pedido contiene un regalo
+                </label>
+                <a href="/checkout" class="btn-pagar">Proceder al pago</a>
+            </div>
+        </aside>
+    </div>
+</div>
+
+
+{{#block "scripts"}}
+    <script src="js/carrito.js"></script>
+{{/block}}

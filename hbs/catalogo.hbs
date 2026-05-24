@@ -1,0 +1,153 @@
+{{#block "styles"}}
+    <link rel="stylesheet" href="css/catalogo.css">
+{{/block}}
+
+
+
+<section class="filter-bar">
+    <div class="filter-bar-inner">
+        <div class="sort-buttons">
+            <button class="sort-btn active" data-sort="new">New</button>
+            <button class="sort-btn" data-sort="price-asc">Price ascending</button>
+            <button class="sort-btn" data-sort="price-desc">Price descending</button>
+            <button class="sort-btn" data-sort="rating">Rating</button>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar productos..." />
+            <button class="search-btn" id="searchBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<div class="catalog-layout">
+    <aside class="sidebar">
+        <div class="filter-block">
+            <div class="filter-block-header" data-target="catMenu">
+                <span>Categorías</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="filter-block-body" id="catMenu">
+                <div class="category-tags">
+                    {{#each categorias}}
+                    <button class="cat-tag {{#if this.activa}}active{{/if}}" data-cat="{{this.slug}}">{{this.nombre}}</button>
+                    {{else}}
+                    <button class="cat-tag active" data-cat="todos">Todos</button>
+                    <button class="cat-tag" data-cat="herramientas">Herramientas</button>
+                    <button class="cat-tag" data-cat="electrico">Eléctrico</button>
+                    <button class="cat-tag" data-cat="plomeria">Plomería</button>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+        <div class="filter-block">
+            <div class="filter-block-header" data-target="keyMenu">
+                <span>Keywords</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="filter-block-body" id="keyMenu">
+                <div class="keyword-tags" id="keywordContainer">
+                    <span class="keyword-tag" data-key="spring">Spring <button class="kw-remove">×</button></span>
+                    <span class="keyword-tag" data-key="smart">Smart <button class="kw-remove">×</button></span>
+                    <span class="keyword-tag" data-key="modern">Modern <button class="kw-remove">×</button></span>
+                </div>
+                <div class="checkbox-list">
+                    <label class="check-item"><input type="checkbox" name="kw" value="label1"> Label <small>descripcion</small></label>
+                    <label class="check-item"><input type="checkbox" name="kw" value="label2"> Label <small>descripcion</small></label>
+                </div>
+            </div>
+        </div>
+        <div class="filter-block">
+            <div class="filter-block-header" data-target="priceMenu">
+                <span>Precio</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="filter-block-body" id="priceMenu">
+                <div class="price-display">
+                    <span id="priceMin">$50</span>
+                    <span id="priceMax">$2000</span>
+                </div>
+                <div class="range-track">
+                    <input type="range" id="rangeMin" min="0" max="2000" value="50" step="10">
+                    <input type="range" id="rangeMax" min="0" max="2000" value="2000" step="10">
+                </div>
+            </div>
+        </div>
+        <div class="filter-block">
+            <div class="filter-block-header" data-target="brandMenu">
+                <span>Marca</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="filter-block-body" id="brandMenu">
+                <div class="checkbox-list">
+                    {{#each marcas}}
+                    <label class="check-item"><input type="checkbox" name="marca" value="{{this.slug}}"> {{this.nombre}}</label>
+                    {{else}}
+                    <label class="check-item"><input type="checkbox" name="marca" value="stanley"> Stanley</label>
+                    <label class="check-item"><input type="checkbox" name="marca" value="excello"> Excello</label>
+                    <label class="check-item"><input type="checkbox" name="marca" value="3m"> 3M</label>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+        <div class="filter-block">
+            <div class="filter-block-header" data-target="sizeMenu">
+                <span>Size</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="filter-block-body" id="sizeMenu">
+                <div class="checkbox-list">
+                    <label class="check-item"><input type="checkbox" name="size" value="s"> Label</label>
+                    <label class="check-item"><input type="checkbox" name="size" value="m"> Label</label>
+                    <label class="check-item"><input type="checkbox" name="size" value="l"> Label</label>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="products-area">
+        <div class="products-grid" id="productsGrid">
+            {{#each productos}}
+            <div class="product-card" data-cat="{{this.categoria}}" data-precio="{{this.precio}}">
+                <a href="/producto/{{this.id}}" class="card-img-link">
+                    <div class="card-img-wrapper">
+                        {{#if this.descuento}}
+                        <span class="badge-discount">-{{this.descuento}}%</span>
+                        {{/if}}
+                        <img src="{{this.imagen}}" alt="{{this.nombre}}" loading="lazy">
+                    </div>
+                </a>
+                <div class="card-body">
+                    <p class="card-name">{{this.nombre}}</p>
+                    <div class="card-footer">
+                        <div class="card-prices">
+                            <span class="price-current">${{this.precio}}</span>
+                            {{#if this.precioAnterior}}
+                            <span class="price-old">${{this.precioAnterior}}</span>
+                            {{/if}}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-compare" data-id="{{this.id}}">Comparar</button>
+                            <button class="btn-wishlist" data-id="{{this.id}}">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        <div class="no-results" id="noResults" style="display:none">
+            <p>No se encontraron productos.</p>
+        </div>
+    </main>
+</div>
+
+
+{{#block "scripts"}}
+    <script src="js/catalogo.js"></script>
+{{/block}}
